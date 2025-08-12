@@ -363,7 +363,10 @@
               <div class="stat-number" id="vocabSize">256</div>
               <div class="stat-label">Vocabulary Size</div>
             </div>
-       
+            <div class="stat-card">
+              <div class="stat-number" id="mergeRules">0</div>
+              <div class="stat-label">Merge Rules</div>
+            </div>
           </div>
         </div>
 
@@ -491,7 +494,7 @@
       function tokenizeText() {
         const text = document.getElementById("inputText").value.trim();
         if (!text) {
-         
+
           return;
         }
 
