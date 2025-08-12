@@ -5,7 +5,7 @@ I have implemented a basic version of the Byte Pair Algorithm in javascript.
 
 ## Live
 
--https://tokenizer.sushantjarial.tech/
+- https://tokenizer.sushantjarial.tech/
 
 ## Features
 
