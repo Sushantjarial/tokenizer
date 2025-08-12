@@ -5,7 +5,7 @@ class BPETokenizer {
     this.merges = []; // Stores learned merge rules as [token1_id, token2_id]
     this.nextId = 0; // Counter for assigning new token IDs
 
-    // Initialize vocabulary with all 256 byte values (0-255)
+    // Initialize vocabulary with single-byte characters (0-255)
     for (let i = 0; i < 256; i++) {
       const byteChar = String.fromCharCode(i);
       this.vocab.set(byteChar, this.nextId);
