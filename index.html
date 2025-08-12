@@ -109,7 +109,7 @@
         border-radius: 8px;
         font-size: 16px;
         cursor: pointer;
-        transition: all 0.3s ease;
+
         margin-right: 10px;
         margin-bottom: 10px;
         font-weight: 600;
@@ -117,8 +117,9 @@
       }
 
       .btn:hover {
-        transform: translateY(-2px);
+        background: linear-gradient(135deg, #666666 0%, #272626 50%, #2b2a2a 100%);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+
       }
 
       .btn:disabled {
@@ -319,7 +320,7 @@
     <div class="container">
       <div class="header">
         <h1 style="color: #efefef; font-weight: 800;"> Tokenizer</h1>
-        <p style="margin-left: 10px;">  Made with ❤️ by <a href="https://github.com/sushantjarial" style="color: white; text-decoration: none; margin-left: 10px;">Sushant Jarial <img src="https://github.githubassets.com/images/mona-whisper.gif"  style="font-size: 1.2em ; width: 40px; height: 40px;"></img></a></p>
+        <p style="margin-left: 10px;">  Made with ❤️ by <a href="https://github.com/Sushantjarial/tokenizer" style="color: white; text-decoration: none; margin-left: 10px;">Sushant Jarial <img src="https://github.githubassets.com/images/mona-whisper.gif"  style="font-size: 1.2em ; width: 40px; height: 40px;"></img></a></p>
       </div>
 
       <div class="main-content">
@@ -370,10 +371,7 @@
           </div>
         </div>
 
-        <!-- Token Display Section -->
        
-
-        <!-- Training Section -->
         <div class="section">
           <h2>Model Training</h2>
 
@@ -403,12 +401,12 @@
             />
           </div>
 
-          <button class="btn" onclick="startTraining()" id="trainBtn">
+          <button class="btn"  onclick="startTraining()" id="trainBtn">
             Start Training
           </button>
-          <button class="btn btn-secondary" onclick="resetModel()">
+          <!-- <button class="btn btn-secondary" onclick="resetModel()">
             Reset Model
-          </button>
+          </button> -->
 
           <div
             id="trainingProgress"
@@ -418,7 +416,7 @@
             <div class="progress-bar">
               <div class="progress-fill" id="progressFill"></div>
             </div>
-            <div class="progress-text" id="progressText">Ready to train...</div>
+            <div class="progress-text" id="progressText"></div>
           </div>
         </div>
 
@@ -446,42 +444,42 @@
       let isTraining = false;
 
     
-      function setupFileUpload() {
-        const fileUpload = document.getElementById("fileUpload");
-        const fileInput = document.getElementById("corpusFile");
+      // function setupFileUpload() {
+      //   const fileUpload = document.getElementById("fileUpload");
+      //   const fileInput = document.getElementById("corpusFile");
 
-        fileUpload.addEventListener("dragover", (e) => {
-          e.preventDefault();
-          fileUpload.classList.add("dragover");
-        });
+      //   fileUpload.addEventListener("dragover", (e) => {
+      //     e.preventDefault();
+      //     fileUpload.classList.add("dragover");
+      //   });
 
-        fileUpload.addEventListener("dragleave", () => {
-          fileUpload.classList.remove("dragover");
-        });
+      //   fileUpload.addEventListener("dragleave", () => {
+      //     fileUpload.classList.remove("dragover");
+      //   });
 
-        fileUpload.addEventListener("drop", (e) => {
-          e.preventDefault();
-          fileUpload.classList.remove("dragover");
-          const files = e.dataTransfer.files;
-          if (files.length > 0) {
-            fileInput.files = files;
-            handleFileUpload({ target: fileInput });
-          }
-        });
-      }
+      //   fileUpload.addEventListener("drop", (e) => {
+      //     e.preventDefault();
+      //     fileUpload.classList.remove("dragover");
+      //     const files = e.dataTransfer.files;
+      //     if (files.length > 0) {
+      //       fileInput.files = files;
+      //       handleFileUpload({ target: fileInput });
+      //     }
+      //   });
+      // }
 
-      function handleFileUpload(event) {
-        const file = event.target.files[0];
-        if (!file) return;
+      // function handleFileUpload(event) {
+      //   const file = event.target.files[0];
+      //   if (!file) return;
 
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const content = e.target.result;
-          document.getElementById("corpusText").value = content;
-          showCorpusPreview(content);
-        };
-        reader.readAsText(file);
-      }
+      //   const reader = new FileReader();
+      //   reader.onload = function (e) {
+      //     const content = e.target.result;
+      //     document.getElementById("corpusText").value = content;
+      //     showCorpusPreview(content);
+      //   };
+      //   reader.readAsText(file);
+      // }
 
       function showCorpusPreview(content) {
         const preview = document.getElementById("corpusPreview");
@@ -584,7 +582,7 @@
 
       async function startTrainingWithCorpus(corpus, numMerges) {
         if (isTraining) {
-          showMessage("Training already in progress. Please wait.", "error");
+
           return;
         }
 
@@ -595,7 +593,7 @@
         const progressText = document.getElementById("progressText");
 
         trainBtn.disabled = true;
-        progressContainer.style.display = "block";
+        progressContainer.style.display = "hi";
 
         try {
           // Simulate progress updates during training
@@ -617,10 +615,7 @@
           progressText.textContent = "Training completed successfully!";
 
           updateStats();
-          showMessage(
-            `Training completed! Learned ${tokenizer.merges.length} merge rules.`,
-            "success"
-          );
+       
 
           // Re-tokenize current text if any
           const currentText = document.getElementById("inputText").value.trim();
@@ -639,26 +634,26 @@
         }
       }
 
-      function resetModel() {
-        if (isTraining) {
-          showMessage(
-            "Cannot reset model while training is in progress.",
-            "error"
-          );
-          return;
-        }
+      // function resetModel() {
+      //   if (isTraining) {
+      //     showMessage(
+      //       "Cannot reset model while training is in progress.",
+      //       "error"
+      //     );
+      //     return;
+      //   }
 
-        if (
-          confirm(
-            "Are you sure you want to reset the model? This will clear all learned merge rules."
-          )
-        ) {
-          tokenizer = new BPETokenizer();
-          updateStats();
-          clearText();
-          showMessage("Model reset successfully.", "success");
-        }
-      }
+      //   if (
+      //     confirm(
+      //       "Are you sure you want to reset the model? This will clear all learned merge rules."
+      //     )
+      //   ) {
+      //     tokenizer = new BPETokenizer();
+      //     updateStats();
+      //     clearText();
+      //     showMessage("Model reset successfully.", "success");
+      //   }
+      // }
 
       function exportModel() {
         const modelData = {
